@@ -1,6 +1,7 @@
 import pandas as pd
 import plotly.express as px
 import streamlit as st
+from src.llm import ask_openrouter
 
 from src.metrics import (
     average_ticket_value,
@@ -97,6 +98,35 @@ def main():
             width="stretch",
             config={"displayModeBar": False, "scrollZoom": False}
         )
+
+def data_chat():
+    st.markdown(
+        """
+        <style>
+        [data-testid="stChatMessage"] p { font-size: 1.15rem; line-height: 1.7; }
+        [data-testid="stChatInput"] textarea { font-size: 1.1rem; }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.title(":material/forum: :violet[Converse com os dados]", anchor=False)
+    st.caption("Pergunte sobre os indicadores calculados no painel.")
+
+    messages = st.session_state.setdefault("data_chat_messages", [])
+    for message in messages:
+        with st.chat_message(message["role"], avatar=message.get("avatar")):
+            st.write(message["content"])
+
+    if question := st.chat_input("Faça uma pergunta sobre os dados",submit_mode="disable"):
+        messages.append({"role": "user", "content": question})
+        with st.chat_message("user"):
+            st.write(question)
+
+        with st.chat_message("assistant", avatar=":material/robot_2:"):
+            with st.spinner("Consultando os dados..."):
+                answer = ask_openrouter(question, load_data())
+            st.write(answer)
+        messages.append({"role": "assistant", "content": answer, "avatar": ":material/robot_2:"})
 
 if __name__ == "__main__":
     main()
