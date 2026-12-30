@@ -14,7 +14,7 @@ from src.metrics import (
 def load_data():
     return pd.read_csv("data_processed/sales_clean.csv", sep=";", decimal=",")
 
-def main():
+def dashboard():
     st.set_page_config(
         page_title="DataPilot",
         page_icon=":material/analytics:",
@@ -127,6 +127,27 @@ def data_chat():
                 answer = ask_openrouter(question, load_data())
             st.write(answer)
         messages.append({"role": "assistant", "content": answer, "avatar": ":material/robot_2:"})
+
+def main():
+    st.set_page_config(
+        page_title="DataPilot", page_icon=":material/analytics:", layout="wide"
+    )
+
+    pages = [
+        st.Page(
+            dashboard,
+            title="Painel",
+            icon=":material/space_dashboard:",
+            default=True,
+        ),
+        st.Page(
+            data_chat, title="Conversa com os dados", icon=":material/forum:"
+        ),
+    ]
+
+    pg = st.navigation(pages)
+    pg.run()
+
 
 if __name__ == "__main__":
     main()

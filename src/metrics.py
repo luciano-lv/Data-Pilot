@@ -15,7 +15,7 @@ def products_sold(df: pd.DataFrame) -> int:
     return int(completed_orders(df)["quantidade"].sum())
 
 def unique_clients(df: pd.DataFrame) -> int:
-    return completed_orders(df)["client_id"].nunique()
+    return completed_orders(df)["cliente_id"].nunique()
 
 def average_ticket_value(df: pd.DataFrame) -> Decimal:
     orders = total_orders(df)
@@ -25,8 +25,8 @@ def average_ticket_value(df: pd.DataFrame) -> Decimal:
     return total_revenue(df) / orders
 
 def cancellation_fee(df: pd.DataFrame) -> float:
-    total = df["pedido"].nunique()
-    cancelled = df[["status"] == "cancelado", "pedido_id"].nunique()
+    total = df["pedido_id"].nunique()
+    cancelled = df.loc[df["status"] == "cancelado", "pedido_id"].nunique()
     return (cancelled / total * 100) if total else 0.0
 
 def monthly_revenue(df: pd.DataFrame) -> pd.DataFrame:

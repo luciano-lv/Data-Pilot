@@ -30,7 +30,7 @@ def build_data_context(df: pd.DataFrame) -> dict[str, object]:
         "unique_clients": unique_clients(df),
         "average_ticket_value": average_ticket_value(df),
         "cancellation_fee": cancellation_fee(df),
-        "monthly_revenue": monthly_revenue,
+        "monthly_revenue": revenue_by_month,
     }
 
 def build_prompt(question: str, data_context: dict[str, object]) -> str:
